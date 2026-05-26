@@ -1,0 +1,44 @@
+# Cloud Run service configuration
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: cloud-cost-agent
+  annotations:
+    run.googleapis.com/ingress: internal
+    run.googleapis.com/cpu-throttling: "false"
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/memory: "2Gi"
+        run.googleapis.com/cpu: "1000m"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/vpc-access-connector: "projects/PROJECT_ID/locations/us-central1/connectors/vpc-connector"
+    spec:
+      serviceAccountName: cloud-cost-agent@PROJECT_ID.iam.gserviceaccount.com
+      containers:
+      - image: gcr.io/PROJECT_ID/cloud-cost-agent:latest
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: GOOGLE_CLOUD_PROJECT
+          value: "PROJECT_ID"
+        - name: GOOGLE_CLOUD_REGION
+          value: "us-central1"
+        - name: LOG_LEVEL
+          value: "INFO"
+        - name: SIMULATION_MODE
+          value: "true"
+        resources:
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        volumeMounts:
+        - name: memory-storage
+          mountPath: /app/memory
+      volumes:
+      - name: memory-storage
+        emptyDir: {}
+      timeoutSeconds: 3600
+      concurrency: 1
