@@ -199,18 +199,6 @@ Risk Levels:
 - **Circuit breakers**: stop execution on unexpected results
 - **Audit trail**: decision and action history stored locally
 
-## Real-time Dashboard
-
-```bash
-agent> dashboard
-📊 System Dashboard
-────────────────────
-Simulation Mode: ✅ Enabled
-Active Workflows: 3 running
-Pending Approvals: 2 actions
-Recent Savings: $1,247.32 this month
-System Health: ✅ All agents healthy
-```
 
 ## Production Deployment
 
