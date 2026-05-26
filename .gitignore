@@ -1,0 +1,34 @@
+# Secrets
+.env
+*.env
+config.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Memory/data files
+memory/
+*.json
+!requirements*.txt
+
+# IDE / tooling
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local files
+AGENTS.md
+AGENT_DESIGN.md
+DEMONSTRATION.md
+[Cc][Ll][Aa][Uu][Dd][Ee].md
